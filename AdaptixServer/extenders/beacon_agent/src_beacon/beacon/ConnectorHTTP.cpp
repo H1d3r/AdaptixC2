@@ -219,7 +219,7 @@ void ConnectorHTTP::SendData(BYTE* data, ULONG data_size)
 
 			if (this->hConnect)
 			{
-				CHAR acceptTypes[] = { '*', '/', '*', 0 };
+				CHAR acceptTypes[] = "application/json";
 				LPCSTR rgpszAcceptTypes[] = { acceptTypes, 0 };
 				DWORD flags = INTERNET_FLAG_RELOAD | INTERNET_FLAG_NO_CACHE_WRITE | INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_NO_UI | INTERNET_FLAG_NO_COOKIES;
 				if (this->ssl)

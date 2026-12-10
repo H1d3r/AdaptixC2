@@ -187,6 +187,9 @@ COPY ./AdaptixServer/server-dist/profile.yaml /app/profile.yaml
 COPY ./AdaptixServer/server-dist/404page.html /app/404page.html
 COPY ./AdaptixServer/server-dist/ssl_gen.sh /app/ssl_gen.sh
 COPY ./AdaptixServer/server-dist/extenders /app/extenders
+COPY ./AdaptixBOFs /app/AdaptixBOFs
+COPY ./Extension-Kit /app/Extension-Kit
+COPY ./listener_template.json /app/listener_template.json
 
 RUN mkdir -p /app/data && \
     echo '#!/bin/bash\n\

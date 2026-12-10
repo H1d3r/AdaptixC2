@@ -97,7 +97,24 @@ struct WINAPIFUNC
 	DECL_API(WaitNamedPipeA);
 	DECL_API(WideCharToMultiByte);
 	DECL_API(WriteFile);
-	
+
+	DECL_API(CreateTimerQueue);
+	DECL_API(CreateTimerQueueTimer);
+	DECL_API(DeleteTimerQueue);
+	DECL_API(VirtualProtect);
+	DECL_API(ResumeThread);
+
+	// (I) PPID spoofing
+	DECL_API(InitializeProcThreadAttributeList);
+	DECL_API(UpdateProcThreadAttribute);
+	DECL_API(DeleteProcThreadAttributeList);
+
+	// CFG registration (may not be in MinGW headers)
+	typedef BOOL (WINAPI* fnSetProcessValidCallTargets)(
+		HANDLE hProcess, PVOID VirtualAddress, SIZE_T RegionSize,
+		ULONG NumberOfOffsets, PVOID OffsetInformation);
+	fnSetProcessValidCallTargets SetProcessValidCallTargets;
+
 	// iphlpapi
 	DECL_API(GetAdaptersInfo);
 
@@ -146,6 +163,8 @@ struct NTAPIFUNC
 {
 	DECL_API(NtClose);
 	DECL_API(NtContinue);
+	DECL_API(NtAllocateVirtualMemory);
+	DECL_API(NtProtectVirtualMemory);
 	DECL_API(NtFreeVirtualMemory);
 	DECL_API(NtQueryInformationProcess);
 	DECL_API(NtQuerySystemInformation);
@@ -154,6 +173,8 @@ struct NTAPIFUNC
 	DECL_API(NtOpenThreadToken);
 	DECL_API(NtTerminateThread);
 	DECL_API(NtTerminateProcess);
+	DECL_API(NtWaitForSingleObject);
+	DECL_API(NtFlushInstructionCache);
 	DECL_API(RtlGetVersion);
 	DECL_API(RtlExitUserThread);
 	DECL_API(RtlExitUserProcess);

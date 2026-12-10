@@ -28,6 +28,8 @@ struct AsyncBofContext {
     Packer* outputBuffer;
     
     PCHAR   mapSections[25];
+    PVOID   singleBase;
+    SIZE_T  singleSize;
     LPVOID* mapFunctions;
 };
 
@@ -61,8 +63,10 @@ public:
     AsyncBofContext* FindBofByThreadId(DWORD threadId);
     
     HANDLE GetWakeupEvent();
-    
+
     void SignalWakeup();
+
+    BOOL HasActiveBofs();
         
     static void* operator new(size_t sz);
     static void operator delete(void* p) noexcept;

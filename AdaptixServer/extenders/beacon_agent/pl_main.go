@@ -297,8 +297,8 @@ var (
 	ObjectDir_smb  = "objects_smb"
 	ObjectDir_tcp  = "objects_tcp"
 	ObjectDir_dns  = "objects_dns"
-	ObjectFiles    = [...]string{"Agent", "AgentConfig", "AgentInfo", "ApiLoader", "beacon_functions", "bof_loader", "Boffer", "Commander", "crt", "Crypt", "Downloader", "Encoders", "JobsController", "MainAgent", "MemorySaver", "Packer", "Pivotter", "ProcLoader", "Proxyfire", "std", "utils", "WaitMask"}
-	CFlags         = "-c -fno-builtin -fno-unwind-tables -fno-strict-aliasing -fno-ident -fno-stack-protector -fno-exceptions -fno-asynchronous-unwind-tables -fno-strict-overflow -fno-delete-null-pointer-checks -fpermissive -w -masm=intel -fPIC"
+	ObjectFiles    = [...]string{"Agent", "AgentConfig", "AgentInfo", "AmsiPatch", "ApiLoader", "beacon_functions", "bof_loader", "Boffer", "Commander", "crt", "Crypt", "custom_jmp", "Downloader", "Encoders", "EtwPatch", "JobsController", "MainAgent", "MemorySaver", "miniz", "Packer", "Pivotter", "ProcLoader", "Proxyfire", "SleepObf", "std", "Syscalls", "utils", "WaitMask"}
+	CFlags         = "-c -fno-builtin -fno-unwind-tables -fno-strict-aliasing -fno-ident -fno-stack-protector -fno-exceptions -fno-asynchronous-unwind-tables -fno-strict-overflow -fno-delete-null-pointer-checks -mno-stack-arg-probe -fpermissive -w -masm=intel -fPIC"
 	LFlags         = "-Os -s -Wl,-s,--gc-sections -static-libgcc -mwindows"
 )
 
@@ -1706,11 +1706,15 @@ func (ext *ExtenderAgent) ProcessData(agentData adaptix.AgentData, decryptedData
 				if false == packer.CheckPacker([]string{"array"}) {
 					goto HANDLER
 				}
-				_ = packer.ParseString()
+				coffMsg := packer.ParseString()
 
 				task.MessageType = adaptix.MESSAGE_ERROR
 				task.Message = "BOF error"
-				task.ClearText = "Parse BOF error"
+				if len(coffMsg) > 0 {
+					task.ClearText = coffMsg
+				} else {
+					task.ClearText = "Parse BOF error"
+				}
 
 			} else if outputType == BOF_ERROR_MAX_FUNCS {
 				if false == packer.CheckPacker([]string{"array"}) {

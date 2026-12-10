@@ -70,6 +70,9 @@ server: prepare
 	@ cd AdaptixServer && GOEXPERIMENT=jsonv2,greenteagc go build -buildvcs=false -ldflags="-s -w" -o adaptixserver > /dev/null 2>build_error.log || { echo "[ERROR] Failed to build AdaptixServer:"; cat build_error.log >&2; exit 1; }     # for static build use CGO_ENABLED=0
 	@ mv AdaptixServer/adaptixserver ./$(DIST_DIR)/
 	@ cp AdaptixServer/ssl_gen.sh AdaptixServer/profile.yaml AdaptixServer/404page.html ./$(DIST_DIR)/
+	@ cp -r AdaptixBOFs ./$(DIST_DIR)/ 2>/dev/null || true
+	@ cp -r Extension-Kit ./$(DIST_DIR)/ 2>/dev/null || true
+	@ cp listener_template.json ./$(DIST_DIR)/ 2>/dev/null || true
 	@ echo "[+] done"
 
 server-ext: clean server extenders

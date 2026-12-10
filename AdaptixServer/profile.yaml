@@ -1,12 +1,11 @@
 Teamserver:
   interface: "0.0.0.0"
-  port: 4321
-  endpoint: "/endpoint"
-  password: "pass"
-  only_password: true
+  port: 50050
+  endpoint: "/sap/opu/odata/sap/API_BUSINESS_PARTNER"
+  password: "CHANGEME"
+  only_password: false
   operators:
-    operator1: "pass1"
-    operator2: "pass2"
+    operator1: "CHANGEME"
   cert: "server.rsa.crt"
   key: "server.rsa.key"
   extenders:
@@ -18,24 +17,26 @@ Teamserver:
     - "extenders/gopher_listener_tcp/config.yaml"
     - "extenders/gopher_agent/config.yaml"
   axscripts:
-#    - "Extension-Kit/extension-kit.axs"
+    - "AdaptixBOFs/custom_bofs.axs"
+    - "Extension-Kit/extension-kit.axs"
   access_token_live_hours: 12
   refresh_token_live_hours: 168
-
 HttpServer:
   error:
     status: 404
     headers:
-      Content-Type: "text/html; charset=UTF-8"
-      Server: "AdaptixC2"
-      Adaptix-Version: "v1.2"
+      Content-Type: "text/html; charset=utf-8"
+      Server: "SAP NetWeaver Application Server / ABAP 754"
+      X-Powered-By: "SAP NetWeaver Application Server / ABAP 754"
+      X-Content-Type-Options: "nosniff"
+      Strict-Transport-Security: "max-age=31536000; includeSubDomains; preload"
     page: "404page.html"
   http:
     max_header_bytes: 8192
-    read_header_timeout_sec: 0
-    read_timeout_sec: 0
-    write_timeout_sec: 0
-    idle_timeout_sec: 0
+    read_header_timeout_sec: 10
+    read_timeout_sec: 30
+    write_timeout_sec: 30
+    idle_timeout_sec: 120
     request_timeout_sec: 300
     request_timeout_message: "504 Gateway Timeout"
     disable_keep_alives: false
@@ -43,11 +44,9 @@ HttpServer:
   tls:
     min_version: "TLS1.2"
     max_version: "TLS1.3"
-    prefer_server_cipher_suites: false
+    prefer_server_cipher_suites: true
     cipher_suites:
       - "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
       - "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
       - "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
       - "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
-      - "TLS_RSA_WITH_AES_128_GCM_SHA256"
-      - "TLS_RSA_WITH_AES_256_GCM_SHA384"

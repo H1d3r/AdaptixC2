@@ -3,9 +3,14 @@
 #include "ApiLoader.h"
 #include "ApiDefines.h"
 #include "Packer.h"
+#include "custom_jmp.h"
 
 #define MAX_SECTIONS	   25
 #define MAP_FUNCTIONS_SIZE 4096
+
+#define BOF_CRASH_AV       0xC0000005
+#define BOF_CRASH_STACK    0xC00000FD
+#define BOF_CRASH_ILLEGAL  0xC000001D
 
 #define IMAGE_REL_AMD64_ADDR64   0x0001
 #define IMAGE_REL_AMD64_ADDR32NB 0x0003
@@ -26,6 +31,11 @@ typedef struct {
 extern Packer* bofOutputPacker;
 extern int     bofOutputCount;
 extern ULONG   bofTaskId;
+
+extern __declspec(thread) custom_jmp_buf g_bofJmpBuf;
+extern __declspec(thread) volatile BOOL g_bofExecActive;
+extern __declspec(thread) volatile PVOID g_bofCodeBase;
+extern __declspec(thread) volatile SIZE_T g_bofCodeSize;
 
 typedef struct COF_HEADER {
 	short Machine;
@@ -76,9 +86,10 @@ void InitBofOutputData();
 
 Packer* ObjectExecute(ULONG taskId, char* targetFuncName, unsigned char* coffFile, unsigned int cofFileSize, unsigned char* args, int argsSize);
 
-bool AllocateSections(unsigned char* coffFile, COF_HEADER* pHeader, PCHAR* mapSections);
-void CleanupSections(PCHAR* mapSections, int maxSections);
+bool AllocateSections(unsigned char* coffFile, COF_HEADER* pHeader, PCHAR* mapSections, PVOID* outBase, SIZE_T* outSize);
+void CleanupSections(PVOID singleBase, SIZE_T singleSize, PCHAR* mapSections, int maxSections);
 bool ProcessRelocations(unsigned char* coffFile, COF_HEADER* pHeader, PCHAR* mapSections, COF_SYMBOL* pSymbolTable, LPVOID* mapFunctions);
+bool ProtectSections(unsigned char* coffFile, COF_HEADER* pHeader, PCHAR* mapSections);
 void ExecuteProc(char* entryFuncName, unsigned char* args, int argsSize, COF_SYMBOL* pSymbolTable, COF_HEADER* pHeader, PCHAR* mapSections);
 char* PrepareEntryName(char* targetFuncName);
 void FreeFunctionName(char* targetFuncName);
