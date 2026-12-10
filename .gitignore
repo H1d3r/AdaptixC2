@@ -1,8 +1,9 @@
 cmake-build-debug/
-objects_dns/
-objects_http/
-objects_smb/
-objects_tcp/
+/objects_dns/
+/objects_http/
+/objects_smb/
+/objects_tcp/
+!prebuilt_objects/
 .idea/
 .qt/
 *.so

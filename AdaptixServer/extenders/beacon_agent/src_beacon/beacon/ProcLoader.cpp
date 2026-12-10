@@ -2,6 +2,9 @@
 #include "ApiLoader.h"
 #include "utils.h"
 #include "ntdll.h"
+#include "StrCrypt.h"
+
+#define DJB2_MASK 0x5A3F7E91
 
 ULONG Djb2A(PUCHAR str)
 {
@@ -15,10 +18,10 @@ ULONG Djb2A(PUCHAR str)
             c += 0x20;
         hash = ((hash << 5) + hash) + c;
     }
-    return hash;
+    return hash ^ DJB2_MASK;
 }
 
-ULONG Djb2W(PWCHAR str) 
+ULONG Djb2W(PWCHAR str)
 {
     if (str == NULL)
         return 0;
@@ -30,7 +33,7 @@ ULONG Djb2W(PWCHAR str)
             c += 0x20;
         hash = ((hash << 5) + hash) + c;
     }
-    return hash;
+    return hash ^ DJB2_MASK;
 }
 
 HMODULE GetModuleAddress(ULONG modHash) 
@@ -102,9 +105,9 @@ LPVOID GetSymbolAddress(HANDLE hModule, ULONG symbHash)
                     memcpy(funcName, symbol + index, StrLenA(symbol) - index + 1);
 
                     BOOL isApiSetDll = FALSE;
-                    if (StrLenA(moduleName) > 11 && StrNCmpA(moduleName, (char*)"api-ms-win-", 11) == 0) 
+                    if (StrLenA(moduleName) > 11 && StrNCmpA(moduleName, XORSTR("api-ms-win-"), 11) == 0)
                         isApiSetDll = TRUE;
-                    else if (StrLenA(moduleName) > 7 && StrNCmpA(moduleName, (char*)"ext-ms-", 7) == 0)
+                    else if (StrLenA(moduleName) > 7 && StrNCmpA(moduleName, XORSTR("ext-ms-"), 7) == 0)
                         isApiSetDll = TRUE;
 
                     HMODULE hForwardModule = ApiWin->LoadLibraryA(moduleName);

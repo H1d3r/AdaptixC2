@@ -1,6 +1,8 @@
 #include "adaptix.h"
 #include "utils.h"
 #include "ApiLoader.h"
+#include "ApiDefines.h"
+#include "ProcLoader.h"
 #include "Packer.h"
 #include "Agent.h"
 #include "main.h"
@@ -487,6 +489,24 @@ HANDLE BeaconGetStopJobEvent()
 
 HMODULE proxy_LoadLibraryA(LPCSTR lpLibFileName)
 {
+	typedef NTSTATUS (NTAPI *pLdrLoadDll)(PWSTR, PULONG, PUNICODE_STRING, PVOID*);
+	static pLdrLoadDll fnLdr = NULL;
+	if (!fnLdr) {
+		HMODULE hNt = GetModuleAddress(HASH_LIB_NTDLL);
+		if (hNt) fnLdr = (pLdrLoadDll)GetSymbolAddress(hNt, Djb2A((PUCHAR)"LdrLoadDll"));
+	}
+	if (fnLdr) {
+		WCHAR wMod[256] = {0};
+		int k = 0;
+		while (lpLibFileName[k] && k < 255) { wMod[k] = (WCHAR)lpLibFileName[k]; k++; }
+		UNICODE_STRING uStr;
+		uStr.Length = (USHORT)(k * sizeof(WCHAR));
+		uStr.MaximumLength = (USHORT)((k + 1) * sizeof(WCHAR));
+		uStr.Buffer = wMod;
+		HMODULE hMod = NULL;
+		if (NT_SUCCESS(fnLdr(NULL, NULL, &uStr, (PVOID*)&hMod)))
+			return hMod;
+	}
 	return ApiWin->LoadLibraryA(lpLibFileName);
 }
 

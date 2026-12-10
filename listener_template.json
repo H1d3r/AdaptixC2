@@ -1,0 +1,20 @@
+{
+  "callback": "YOUR_DOMAIN:443",
+  "uris": [
+    "/sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner",
+    "/sap/opu/odata/sap/CATALOGSERVICE;v=2/ServiceCollection",
+    "/sap/bc/ui5_ui5/ui2/ushell/shells/abap/FioriLaunchpad.html",
+    "/sap/opu/odata/sap/ESH_SEARCH_SRV/SearchQueries",
+    "/sap/opu/odata/sap/API_JOURNALENTRYITEMBASIC_SRV/A_JournalEntryItemBasic",
+    "/sap/opu/odata/sap/C_ABORECEIVEDPAYABLES_CDS/C_AboReceivedPayables",
+    "/sap/opu/odata/sap/API_BANKDETAIL_SRV/A_BankDetail",
+    "/sap/opu/odata/sap/API_COMPANYCODE_SRV/A_CompanyCode"
+  ],
+  "user_agents": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+  ],
+  "request_headers": "Accept: application/json\nContent-Type: application/json;charset=UTF-8\nX-Requested-With: XMLHttpRequest\nx-csrf-token: Fetch\nsap-client: 200\nsap-language: EN\nDataServiceVersion: 2.0\nMaxDataServiceVersion: 2.0",
+  "server_headers": "Content-Type: application/json; charset=utf-8\nServer: SAP NetWeaver Application Server / ABAP 754\nX-Powered-By: SAP NetWeaver Application Server / ABAP 754\nSAP-Server: true\nsap-perf-fesrec: 0\nX-Content-Type-Options: nosniff",
+  "hb_header": "sap-perf-fesrec"
+}

@@ -339,7 +339,9 @@ extern "C" {
             );
     }
 #else // x86
-    NAKED_FUNC void ___chkstk_ms(void)
+    // Use asm labels to emit exact symbol names (x86 C adds leading underscore)
+    NAKED_FUNC void __attribute__((used)) x86_chkstk_ms(void) asm("___chkstk_ms");
+    NAKED_FUNC void x86_chkstk_ms(void)
     {
         asm volatile(
             "push   ecx\n"
@@ -362,7 +364,8 @@ extern "C" {
             );
     }
 
-    NAKED_FUNC void __chkstk(void)
+    NAKED_FUNC void __attribute__((used)) x86_chkstk(void) asm("__chkstk");
+    NAKED_FUNC void x86_chkstk(void)
     {
         asm volatile(
             "push   ecx\n"
@@ -385,8 +388,14 @@ extern "C" {
             );
     }
 
-    // Some linkers look for _alloca or _chkstk aliases
-    NAKED_FUNC void _chkstk(void)
+    NAKED_FUNC void __attribute__((used)) x86_chkstk_alias(void) asm("__chkstk_ms");
+    NAKED_FUNC void x86_chkstk_alias(void)
+    {
+        asm volatile("jmp ___chkstk_ms\n");
+    }
+
+    NAKED_FUNC void __attribute__((used)) x86_chkstk_alias2(void) asm("_chkstk");
+    NAKED_FUNC void x86_chkstk_alias2(void)
     {
         asm volatile("jmp ___chkstk_ms\n");
     }
@@ -394,7 +403,8 @@ extern "C" {
 #ifdef _alloca
 #undef _alloca
 #endif
-    NAKED_FUNC void _alloca(void)
+    NAKED_FUNC void __attribute__((used)) x86_alloca(void) asm("_alloca");
+    NAKED_FUNC void x86_alloca(void)
     {
         asm volatile("jmp ___chkstk_ms\n");
     }
@@ -441,6 +451,7 @@ extern "C" {
 #if COMPILER_GCC || COMPILER_CLANG
 
 void operator delete(void* p, unsigned long long) noexcept { free(p); }
+void operator delete(void* p, unsigned int) noexcept { free(p); }
 void operator delete(void* p) noexcept { free(p); }
 
 namespace std {

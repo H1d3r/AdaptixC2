@@ -1,6 +1,8 @@
 #include "main.h"
 #include "config.h"
 
+HMODULE g_hImageBase = NULL;
+
 #if defined(DEBUG)
 
 int main()
@@ -101,7 +103,7 @@ void run()
     }
 }
 
-extern "C" __declspec(dllexport) void CALLBACK GetVersions(HWND hwnd, HINSTANCE hinst, LPSTR lpszCmdLine, int nCmdShow)
+extern "C" __declspec(dllexport) void CALLBACK DllRegisterServer(HWND hwnd, HINSTANCE hinst, LPSTR lpszCmdLine, int nCmdShow)
 {
     // Mark as directly called to prevent automatic execution
     InitializeSynchronization();
@@ -153,10 +155,11 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 
 #elif defined(BUILD_SHELLCODE)
 
-__declspec(dllexport) void GetVersions() {};
+__declspec(dllexport) void DllRegisterServer() {};
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved)
 {
+    g_hImageBase = hModule;
     AgentMain(NULL);
     return TRUE;
 }

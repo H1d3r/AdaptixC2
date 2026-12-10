@@ -1,4 +1,4 @@
-SOURCES := $(filter-out beacon/config.cpp, $(wildcard beacon/*.cpp))
+SOURCES := $(filter-out beacon/config.cpp beacon/loader.cpp, $(wildcard beacon/*.cpp))
 
 CXX_X64 := x86_64-w64-mingw32-g++
 CXX_X86 := i686-w64-mingw32-g++
@@ -27,13 +27,15 @@ SECURITY_FLAGS := -fno-stack-protector \
                  -fno-strict-overflow \
                  -fno-delete-null-pointer-checks \
                  -fno-strict-aliasing \
-                 -fno-builtin
+                 -fno-builtin \
+                 -mno-stack-arg-probe
 
 OPTIMIZATION_FLAGS := -fno-exceptions \
                      -fno-unwind-tables \
                      -fno-asynchronous-unwind-tables
 
-COMMON_FLAGS := -I $(BEACON_DIR) \
+COMMON_FLAGS := -std=c++17 \
+                -I $(BEACON_DIR) \
                 -fpermissive \
                 -w \
                 $(ASM_SYNTAX) \
