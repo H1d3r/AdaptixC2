@@ -2,7 +2,7 @@
 
 Hardened fork of [AdaptixC2 v1.2](https://github.com/Adaptix-Framework/AdaptixC2) with significant beacon evasion upgrades, pre-applied stability fixes, 253 BOFs, and a SAP NetWeaver C2 profile.
 
-This build is intended for authorized red team engagements. All evasion features are pre-integrated  -  deploy and go.
+This build is intended for authorized red team engagements. All evasion features are pre-integrated  -  deploy and go. Note: It is highly recommended to generate certificates using LetsEncrypt for you Domain along with some form of cloud fronting for the best results.
 
 ## What Changed
 
